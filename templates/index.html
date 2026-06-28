@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Predictor</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        h1 { color: #2c3e50; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+        button { margin-top: 20px; width: 100%; padding: 12px; background: #2c3e50; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        .result { margin-top: 20px; padding: 15px; background: #eafaf1; border-radius: 4px; font-size: 20px; text-align: center; color: #27ae60; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🏠 House Price Predictor</h1>
+    <form action="/predict" method="post">
+        <label>Area (sq ft)</label>
+        <input type="number" name="area" required>
+
+        <label>Bedrooms</label>
+        <input type="number" name="bedrooms" required>
+
+        <label>Bathrooms</label>
+        <input type="number" name="bathrooms" required>
+
+        <label>Stories</label>
+        <input type="number" name="stories" required>
+
+        <label>Main Road Access</label>
+        <select name="mainroad"><option value="yes">Yes</option><option value="no">No</option></select>
+
+        <label>Guest Room</label>
+        <select name="guestroom"><option value="yes">Yes</option><option value="no">No</option></select>
+
+        <label>Basement</label>
+        <select name="basement"><option value="yes">Yes</option><option value="no">No</option></select>
+
+        <label>Hot Water Heating</label>
+        <select name="hotwaterheating"><option value="yes">Yes</option><option value="no">No</option></select>
+
+        <label>Air Conditioning</label>
+        <select name="airconditioning"><option value="yes">Yes</option><option value="no">No</option></select>
+
+        <label>Parking Spaces</label>
+        <select name="parking"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+
+        <label>Preferred Area</label>
+        <select name="prefarea"><option value="yes">Yes</option><option value="no">No</option></select>
+
+        <label>Furnishing Status</label>
+        <select name="furnishingstatus">
+            <option value="furnished">Furnished</option>
+            <option value="semi-furnished">Semi-Furnished</option>
+            <option value="unfurnished">Unfurnished</option>
+        </select>
+
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">Predicted Price: {{ prediction }}</div>
+    {% endif %}
+</body>
+  </html>
